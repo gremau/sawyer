@@ -1,5 +1,18 @@
+CREATE TABLE loggers (
+  logger_id TEXT NOT NULL, 
+  logger_name TEXT NOT NULL,
+  manufacturer TEXT,
+  model TEXT,
+  serial_num TEXT,
+  deploy_date DATETIME,
+  end_date DATETIME,
+  description TEXT,
+  PRIMARY KEY (logger_id)
+); 
+
+
 CREATE TABLE quality_flags (
-  logger TEXT NOT NULL, 
+  logger_id TEXT NOT NULL, 
   flagnum INTEGER NOT NULL, 
   varname TEXT NOT NULL,
   q_func TEXT NOT NULL,
@@ -11,7 +24,7 @@ CREATE TABLE quality_flags (
   startflag DATETIME,
   endflag DATETIME,
   description TEXT,
-  PRIMARY KEY (logger, flagnum, varname)
+  PRIMARY KEY (logger_id, flagnum, varname)
 ); 
 
 CREATE TABLE gap_flags (
@@ -27,5 +40,5 @@ CREATE TABLE gap_flags (
   endfit DATETIME,
   gf_kwargs TEXT,
   description TEXT,
-  PRIMARY KEY (logger, flagnum, varname)
+  PRIMARY KEY (logger_id, flagnum, varname)
 ); 
